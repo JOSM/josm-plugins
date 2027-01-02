@@ -121,7 +121,7 @@ public class AlignWayNodesAction extends JosmAction {
             }
 
             // Add the command to move the node to its new position.
-            if (Math.abs(nx - n.getEastNorth().east()) > MOVE_THRESHOLD && Math.abs(ny - n.getEastNorth().north()) > MOVE_THRESHOLD)
+            if (Math.abs(nx - n.getEastNorth().east()) > MOVE_THRESHOLD || Math.abs(ny - n.getEastNorth().north()) > MOVE_THRESHOLD)
                 commands.add(new MoveCommand(n, nx - n.getEastNorth().east(), ny - n.getEastNorth().north()));
         }
 
